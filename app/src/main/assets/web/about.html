@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Akash Desktop Browser — Security Architecture</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #10141b;
+      color: #e6ebf5;
+      margin: 0;
+      padding: 24px;
+      line-height: 1.55;
+    }
+    .card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #18202b;
+      border: 1px solid #2b384b;
+      border-radius: 14px;
+      padding: 24px;
+    }
+    h1 { font-size: 20px; margin-top: 0; color: #8ab4f8; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Akash Desktop Browser — Built-in Protections</h1>
+    <p>This internal page is served through Android <code>WebViewAssetLoader</code> with local <code>file://</code> and <code>content://</code> access disabled.</p>
+    <ul>
+      <li><strong>HTTPS-Only Mode</strong> upgrades insecure HTTP connections automatically and warns before fallback.</li>
+      <li><strong>Google Safe Browsing &amp; Strict SSL</strong> intercept dangerous pages and block invalid certificates unless manually approved for the current session.</li>
+      <li><strong>Per-Site Permissions</strong> deny Camera, Microphone, Location, and Notifications by default until explicitly granted.</li>
+      <li><strong>Incognito Isolation &amp; Recents Shield</strong> wipe private session storage on tab close and protect private views with <code>FLAG_SECURE</code>.</li>
+    </ul>
+  </div>
+</body>
+</html>

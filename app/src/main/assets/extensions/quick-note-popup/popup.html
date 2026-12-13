@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick Note & Counter</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <img src="icon.svg" alt="Icon" class="logo" />
+      <div>
+        <h1>Quick Note</h1>
+        <p class="subtitle">Simple Popup Extension</p>
+      </div>
+    </div>
+
+    <div class="counter-box">
+      <span class="label">Click Counter</span>
+      <div class="counter-controls">
+        <button id="decBtn" class="btn secondary">-</button>
+        <span id="countValue" class="count">0</span>
+        <button id="incBtn" class="btn primary">+</button>
+      </div>
+    </div>
+
+    <label for="noteInput" class="label">Persistent Scratchpad</label>
+    <textarea id="noteInput" rows="4" placeholder="Write a quick note saved in extension storage..."></textarea>
+
+    <div class="actions">
+      <button id="clearBtn" class="btn secondary">Clear</button>
+      <button id="saveBtn" class="btn primary">Save Note</button>
+    </div>
+    <p id="statusMsg" class="status"></p>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

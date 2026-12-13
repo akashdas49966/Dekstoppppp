@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reader Prefs Options</title>
+  <style>
+    :root { --bg: #ffffff; --surface: #f8fafc; --text: #0f172a; --muted: #64748b; --border: #cbd5e1; --accent: #7c3aed; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0f172a; --surface: #1e293b; --text: #f8fafc; --muted: #94a3b8; --border: #334155; --accent: #8b5cf6; }
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 18px; background: var(--bg); color: var(--text); }
+    .container { max-width: 420px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+    input[type=range] { width: 100%; }
+    button { background: var(--accent); color: #fff; border: none; border-radius: 8px; padding: 10px 14px; font-weight: 600; cursor: pointer; }
+    .status { font-size: 12px; color: var(--accent); margin: 0; min-height: 16px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Reader Prefs — Extension Settings</h2>
+    <div class="box">
+      <label class="row"><span>Enable Auto Reader Styling</span><input type="checkbox" id="optEnabled" /></label>
+      <label class="row"><span>Always Underline Links</span><input type="checkbox" id="optUnderline" /></label>
+      <label class="row"><span>Warm Sepia Reading Tint</span><input type="checkbox" id="optWarm" /></label>
+      <div>
+        <div class="row"><span>Body Font Scale</span><strong id="scaleLabel">110%</strong></div>
+        <input type="range" id="optScale" min="100" max="140" step="5" value="110" />
+      </div>
+    </div>
+    <button id="saveOptsBtn">Save Extension Settings</button>
+    <p id="optStatus" class="status"></p>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

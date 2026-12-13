@@ -1,0 +1,103 @@
+<resources>
+    <string name="app_name">Akash Desktop Browser</string>
+
+    <!-- Desktop Window Controls (6B & 6C) -->
+    <string name="window_ctrl_theme_toggle">Cycle Light, Dark, and System theme</string>
+    <string name="window_ctrl_minimize">Minimize window</string>
+    <string name="window_ctrl_pip">Small floating window (Picture-in-Picture)</string>
+    <string name="window_ctrl_big">Full chrome layout</string>
+    <string name="window_ctrl_restore">Compact window layout</string>
+    <string name="window_ctrl_fullscreen">Enter full screen</string>
+    <string name="window_ctrl_exit_fullscreen">Exit full screen</string>
+    <string name="window_ctrl_close">Close window</string>
+    <string name="window_ctrl_overflow">Window controls</string>
+    <string name="pip_not_supported">Small window is not supported on this device</string>
+    <string name="pip_action_play_pause">Play or Pause</string>
+    <string name="pip_action_expand">Expand window</string>
+
+    <!-- Close Confirmation Dialog -->
+    <string name="close_dialog_title">Close Browser</string>
+    <string name="close_dialog_single_msg">Do you want to close AKASH Desktop Browser?</string>
+    <string name="close_dialog_multi_msg">You have %1$d open tabs. What would you like to close?</string>
+    <string name="close_this_tab">Close this tab</string>
+    <string name="close_all_tabs">Close all tabs</string>
+    <string name="exit_app">Exit app</string>
+    <string name="action_cancel">Cancel</string>
+
+    <!-- Navigation & Toolbar -->
+    <string name="nav_back">Back</string>
+    <string name="nav_forward">Forward</string>
+    <string name="nav_reload">Reload</string>
+    <string name="nav_stop">Stop loading</string>
+    <string name="nav_home">Homepage</string>
+    <string name="toolbar_shield">Site controls &amp; Ad blocker</string>
+    <string name="toolbar_extensions">Extensions &amp; Userscripts</string>
+    <string name="toolbar_extensions_puzzle">Extensions Panel</string>
+    <string name="menu_manage_extensions">Manage Extensions</string>
+    <string name="menu_google_account">Google Account</string>
+    <string name="menu_find_in_page">Find in page</string>
+    <string name="menu_share_page">Share page</string>
+    <string name="toolbar_bookmarks">Bookmarks</string>
+    <string name="toolbar_downloads">Downloads</string>
+    <string name="toolbar_project_studio">APK Build &amp; ZIP Export</string>
+    <string name="toolbar_menu">Browser menu</string>
+    <string name="address_placeholder">Search %1$s or type a URL</string>
+
+    <!-- Settings Sections (Phase 4) -->
+    <string name="settings_title">Browser Settings</string>
+    <string name="settings_section_google_account">Google Account &amp; OAuth 2.0</string>
+    <string name="settings_section_search">Search</string>
+    <string name="settings_section_privacy">Privacy and Ad blocking</string>
+    <string name="settings_section_extensions">Extensions</string>
+    <string name="settings_section_engine">Engine</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_section_about">About</string>
+
+    <!-- Search Settings (Phase 1) -->
+    <string name="search_custom_template_label">Custom search URL template (must include %s)</string>
+    <string name="search_preview_label">Final URL preview:</string>
+    <string name="search_selected_text_action">Search with %1$s</string>
+
+    <!-- Ad Blocker & Site Controls (Phase 2) -->
+    <string name="site_controls_title">Site Shield &amp; Controls</string>
+    <string name="adblock_global_label">Built-in Ad &amp; Tracker Blocker</string>
+    <string name="adblock_site_blocked">Ads blocked on this site</string>
+    <string name="adblock_site_allowed">Allow ads on this site</string>
+    <string name="adblock_blocked_count">Blocked requests on this tab: %1$d</string>
+    <string name="adblock_popups_redirects">Block pop-ups and forced redirects</string>
+    <string name="adblock_update_now">Update now</string>
+    <string name="adblock_updating">Updating…</string>
+    <string name="adblock_last_updated">Last updated: %1$s</string>
+    <string name="adblock_never_updated">Bundled lists active (not synced yet)</string>
+
+    <!-- Dark Mode (Phase 6A) -->
+    <string name="theme_amoled_black">AMOLED Black (#000000 in Dark mode)</string>
+    <string name="theme_web_dark_mode">Dark mode for websites</string>
+    <string name="theme_scheduled_dark">Schedule Dark mode (hours)</string>
+    <string name="site_theme_auto">Auto</string>
+    <string name="site_theme_dark">Dark here</string>
+    <string name="site_theme_light">Light here</string>
+
+    <!-- Extensions & Add-ons (Phase 3) -->
+    <string name="extensions_title">Extensions &amp; Add-ons</string>
+    <string name="extensions_chrome_notice">GeckoView supports Mozilla WebExtensions (.xpi, unpacked extension folders, and popups). Chrome Web Store (.crx) archives cannot run natively on Android — use the Firefox WebExtension version or a userscript.</string>
+    <string name="extensions_tab_userscripts">Userscripts (.user.js)</string>
+    <string name="extensions_tab_firefox_addons">Firefox Add-ons (AMO)</string>
+
+    <!-- Google OAuth Interception & Find in Page -->
+    <string name="find_in_page_hint">Find in page…</string>
+    <string name="google_oauth_intercept_title">Google Sign-In Security Notice</string>
+    <string name="google_oauth_intercept_body">Google blocks sign-in inside embedded Android WebView (403 disallowed_useragent). Open this sign-in safely in Chrome Custom Tab, switch to GeckoView, or sign in via Android Credential Manager.</string>
+
+    <!-- WebView Renderer Stability & Compatibility -->
+    <string name="renderer_crashed_title">Webpage Renderer Stopped</string>
+    <string name="renderer_killed_oom_msg">The system reclaimed memory from this tab\'s renderer process. Reload to restore the page.</string>
+    <string name="renderer_crashed_msg">This webpage\'s rendering process stopped unexpectedly. Reload the page or switch to Compatibility Rendering if graphics drivers fail.</string>
+    <string name="renderer_crash_loop_msg">This page stopped repeatedly during rendering. Try enabling Compatibility Rendering or returning to the homepage.</string>
+    <string name="renderer_unresponsive_msg">This webpage is temporarily unresponsive.</string>
+    <string name="renderer_action_wait">Wait</string>
+    <string name="renderer_action_reload">Reload Page</string>
+    <string name="renderer_action_enable_compat">Use Compatibility Rendering</string>
+    <string name="settings_webview_compat_title">WebView Compatibility Rendering</string>
+    <string name="settings_webview_compat_subtitle">Use software layer rendering to avoid blank pages, rendernode errors, or crashes on unsupported GPUs</string>
+</resources>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Inspector Utility</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <img src="icon.svg" alt="Icon" class="logo" />
+      <div>
+        <h1>Page Inspector</h1>
+        <p id="pageHost" class="subtitle">Loading active tab...</p>
+      </div>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric"><span id="linkCount" class="val">-</span><span class="lbl">Links</span></div>
+      <div class="metric"><span id="headingCount" class="val">-</span><span class="lbl">Headings</span></div>
+      <div class="metric"><span id="imageCount" class="val">-</span><span class="lbl">Images</span></div>
+      <div class="metric"><span id="wordCount" class="val">-</span><span class="lbl">Words</span></div>
+    </div>
+
+    <div class="actions">
+      <button id="highlightBtn" class="btn primary">Highlight Links</button>
+      <button id="contrastBtn" class="btn secondary">Reader Contrast</button>
+    </div>
+    <button id="refreshBtn" class="btn ghost">Re-scan Active Page</button>
+    <p id="statusMsg" class="status"></p>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

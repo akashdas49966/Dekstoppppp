@@ -1,0 +1,25 @@
+{
+  "manifest_version": 2,
+  "name": "Akash Browser Page Bridge",
+  "version": "1.0.0",
+  "description": "Internal page zoom and rendering bridge for GeckoView.",
+  "permissions": [
+    "geckoViewAddons",
+    "nativeMessaging",
+    "nativeMessagingFromContent",
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "akash-zoom@desktopbrowser.local",
+      "strict_min_version": "109.0"
+    }
+  }
+}

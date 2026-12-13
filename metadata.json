@@ -1,0 +1,6 @@
+{
+  "name": "Akash Desktop Browser",
+  "description": "Native Android desktop-style web browser with GeckoView WebExtensions popup system, per-site zoom, compliant Google OAuth, ad blocker, and ZIP export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

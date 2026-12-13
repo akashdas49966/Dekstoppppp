@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reader Prefs & Options</title>
+  <style>
+    :root { --bg: #ffffff; --surface: #f5f3ff; --text: #0f172a; --muted: #64748b; --border: #ddd6fe; --accent: #7c3aed; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #111827; --surface: #231942; --text: #f8fafc; --muted: #94a3b8; --border: #4c1d95; --accent: #8b5cf6; }
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 14px; background: var(--bg); color: var(--text); min-width: 280px; }
+    .card { display: flex; flex-direction: column; gap: 10px; }
+    .header { display: flex; align-items: center; gap: 10px; }
+    .logo { width: 28px; height: 28px; }
+    h1 { margin: 0; font-size: 16px; }
+    .sub { margin: 0; font-size: 11px; color: var(--muted); }
+    label.toggle {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 9px 11px; border-radius: 10px; font-size: 13px; font-weight: 500;
+    }
+    .btn {
+      border: none; border-radius: 8px; padding: 9px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .status { margin: 0; font-size: 11px; color: var(--accent); min-height: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <img src="icon.svg" alt="Icon" class="logo" />
+      <div>
+        <h1>Reader Prefs</h1>
+        <p class="sub">Settings-Based Extension</p>
+      </div>
+    </div>
+
+    <label class="toggle">
+      <span>Enable Auto Styling</span>
+      <input type="checkbox" id="enabledToggle" />
+    </label>
+    <label class="toggle">
+      <span>Underline All Links</span>
+      <input type="checkbox" id="underlineToggle" />
+    </label>
+    <label class="toggle">
+      <span>Warm Reading Tint</span>
+      <input type="checkbox" id="warmTintToggle" />
+    </label>
+
+    <button id="openOptionsBtn" class="btn primary">Open Full Extension Options</button>
+    <p id="statusMsg" class="status"></p>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
