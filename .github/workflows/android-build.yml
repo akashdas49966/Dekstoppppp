@@ -9,6 +9,10 @@ jobs:
   build-android:
     name: Build Debug APK
     runs-on: ubuntu-latest
+    env:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
 
     steps:
       - name: Check out source code
@@ -22,7 +26,7 @@ jobs:
           cache: gradle
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v4
+        uses: android-actions/setup-android@v3
         with:
           packages: 'platform-tools'
 
@@ -43,12 +47,9 @@ jobs:
         run: ./gradlew :app:assembleDebug --stacktrace
 
       - name: Build Release APK (when signing secrets configured)
-        if: ${{ secrets.KEYSTORE_BASE64 != '' && secrets.STORE_PASSWORD != '' && secrets.KEY_PASSWORD != '' }}
-        env:
-          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        if: ${{ env.KEYSTORE_BASE64 != '' && env.STORE_PASSWORD != '' && env.KEY_PASSWORD != '' }}
         run: |
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > my-upload-key.jks
+          echo "$KEYSTORE_BASE64" | base64 -d > my-upload-key.jks
           ./gradlew :app:assembleRelease --stacktrace
 
       - name: Upload Debug APK artifact
@@ -56,4 +57,12 @@ jobs:
         with:
           name: akash-desktop-browser-debug-apk
           path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+      - name: Upload Release APK artifact
+        if: ${{ env.KEYSTORE_BASE64 != '' && env.STORE_PASSWORD != '' && env.KEY_PASSWORD != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: akash-desktop-browser-release-apk
+          path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
