@@ -51,6 +51,9 @@ android {
       signingConfig = signingConfigs.getByName("release")
     }
     debug {
+      ndk {
+        abiFilters += listOf("arm64-v8a", "x86_64")
+      }
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
       // AI Studio.
       signingConfig = signingConfigs.getByName("debugConfig")
@@ -68,6 +71,11 @@ android {
   dependenciesInfo {
     includeInApk = false
     includeInBundle = true
+  }
+  sourceSets {
+    getByName("main") {
+      assets.directories.add("build/generated/projectBundleAssets")
+    }
   }
 }
 
@@ -117,13 +125,6 @@ val bundleProjectSourceZip by tasks.registering(Zip::class) {
   }
 }
 
-android {
-  sourceSets {
-    getByName("main") {
-      assets.directories.add("build/generated/projectBundleAssets")
-    }
-  }
-}
 
 tasks.configureEach {
   if (name == "preBuild" ||
